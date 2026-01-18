@@ -1,0 +1,15 @@
+.chatBox {
+    display: inline-block;
+    background-color: rgb(204, 221, 236);
+    border-radius: 10px;
+    padding: 10px;
+    margin: 10px;
+    width: 50%;
+}
+
+.messageBox {
+    background-color: #00b9b9;
+    color: white;
+    padding: 5px;
+    border-radius: 5px;
+}

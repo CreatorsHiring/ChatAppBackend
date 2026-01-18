@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chat App</title>
+    <link rel= "stylesheet" href="style.css">
+</head>
+<body>
+    <h1>Chat App</h1>
+    <form action="/chats/new">
+        <button>Create New Chat</button>
+    </form>
+    <%for(let chat of chats){%>
+        <div class="chatBox">
+            <p>From: <%= chat.from %></p>
+            <p>To: <%= chat.to %></p>
+            <p class="messageBox">Message: <%= chat.message %></p>
+            <hr>
+            <p>Created At: <%= chat.created_at.toString().split(" ")[4] %></p>
+            <p><%= chat.created_at.toString().split(" ").slice(0, 4).join(" ") %></p>
+        </div>
+    <%}%>
+</body>
+</html>
