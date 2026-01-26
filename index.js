@@ -4,11 +4,13 @@ const mongoose = require('mongoose');
 const path = require('path');
 const port = 3000;
 const Chat = require('./models/chat.js');
+const methodOverride = require('method-override');
 
 app.set('views', path.join(__dirname, 'views'));
 app.set('view engine', 'ejs');
 app.use(express.static('public'));
 app.use(express.urlencoded({ extended: true }));
+app.use(methodOverride('_method'));
 
 main().then(() =>{
     console.log("Connected to MongoDB");
@@ -42,6 +44,24 @@ app.post('/chats', (req,res) =>{
     chat.save().then(() => {
         console.log("Chat saved");
     }).catch(err => console.log(err));
+    res.redirect('/chats');
+});
+
+app.get('/chats/:id/edit', async (req,res) => {
+    let chat = await Chat.findById(req.params.id);
+    res.render('edit.ejs', {chat});
+});
+
+app.put('/chats/:id', async (req,res) =>{
+    let {id} = req.params;
+    let {message : newMessage} = req.body;
+    await Chat.findByIdAndUpdate(id, {message: newMessage});
+    res.redirect('/chats');
+});
+
+app.delete('/chats/:id', async (req,res) =>{
+    let {id} = req.params;
+    await Chat.findByIdAndDelete(id);
     res.redirect('/chats');
 });
 
