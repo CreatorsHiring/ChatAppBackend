@@ -4,6 +4,7 @@ const mongoose = require('mongoose');
 const path = require('path');
 const port = 3000;
 const Chat = require('./models/chat.js');
+const ExpressError = require("./ExpressError.js");
 const methodOverride = require('method-override');
 
 app.set('views', path.join(__dirname, 'views'));
@@ -52,6 +53,16 @@ app.get('/chats/:id/edit', async (req,res) => {
     res.render('edit.ejs', {chat});
 });
 
+//show route for testing 
+app.get('/chats/:id', async (req,res,next) => {
+    let {id} = req.params;
+    let chat = await Chat.findById(id);
+    if(!chat){
+        next(new ExpressError(404, "Chat Not Found"));
+    }
+    res.render('edit.ejs', {chat});
+});
+
 app.put('/chats/:id', async (req,res) =>{
     let {id} = req.params;
     let {message : newMessage} = req.body;
@@ -63,6 +74,11 @@ app.delete('/chats/:id', async (req,res) =>{
     let {id} = req.params;
     await Chat.findByIdAndDelete(id);
     res.redirect('/chats');
+});
+
+app.use((err, req, res, next) => {
+    let {status = 404, message = "Something Went Wrong"} = err;
+    res.status(status).send(message);
 });
 
 app.listen(port, () => {
